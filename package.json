@@ -9,11 +9,12 @@
   "homepage": "https://github.com/bighitbiker3/bb-plugin-message-timestamps#readme",
   "scripts": {
     "build": "bb plugin build",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test timestamps.test.ts"
   },
   "engines": {
-    "bb": ">=0.37",
-    "bbPluginSdk": "^0.4.1"
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
   },
   "bb": {
     "name": "Message Timestamps",
@@ -25,15 +26,11 @@
     "app": "./app.tsx",
     "skills": []
   },
-  "dependencies": {
-    "zod": "^4.3.6"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.12",
+    "@get-bb/plugin-sdk": "0.6.255",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
-    "better-sqlite3": "^12.0.0",
-    "hono": "^4.11.9",
     "typescript": "^5.7.0"
   }
 }

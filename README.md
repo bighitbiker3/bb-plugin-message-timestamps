@@ -1,26 +1,26 @@
 # Message Timestamps for BB
 
-Shows the time you sent each message next to your bubbles in BB chat windows.
+Shows the time you sent each message right above your bubbles in BB chat windows.
 
 - Today: `12:43 PM`
 - Yesterday: `Yesterday 12:43 PM`
-- Older: `Aug 12, 12:43 PM`
+- Older: `Aug 12, 12:43 PM` (includes year for prior years)
 
-Hover the time for the full date. Times come from the thread timeline and are
-painted onto the existing chat UI.
+Hover the time for the full date. Uses BB's `experimental_messageMetadata` slot
+(`placement: "above"`) so timestamps come directly from the mounted timeline —
+zero RPC calls, zero polling, zero server event handlers, and zero runtime
+dependencies.
 
-## Install
+## Requirements
 
-From the BB Community marketplace once the listing is approved, or directly:
+- BB `>= 0.52` (`@get-bb/plugin-sdk >= 0.6.255`)
 
-```sh
-bb plugin install git:https://github.com/bighitbiker3/bb-plugin-message-timestamps.git@v0.1.0
-```
-
-From a local checkout:
+## Local development
 
 ```sh
 npm install
-bb plugin build
+npm run typecheck
+npm test
+bb plugin build .
 bb plugin install .
 ```
